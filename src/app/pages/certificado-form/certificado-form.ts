@@ -3,6 +3,7 @@ import { SecondaryButton } from "../../_components/secondary-button/secondary-bu
 import { PrimaryButton } from "../../_components/primary-button/primary-button";
 import { FormsModule, NgModel } from '@angular/forms';
 import { NgStyle, NgClass } from '@angular/common';
+import { Certificado } from '../../interfaces/certificado';
 
 @Component({
   selector: 'app-certificado-form',
@@ -11,15 +12,35 @@ import { NgStyle, NgClass } from '@angular/common';
   styleUrl: './certificado-form.css'
 })
 export class CertificadoForm {
-  nome: string = '';
   atividade: string = '';
-  atividades: string[] = [];
+
+  certificado: Certificado = {
+    nome: '',
+    atividades: []
+  };
 
   campoInvalido(control: NgModel) {
     return control.invalid && control.touched;
   }
 
   formInvalido() {
-    return this.nome.trim().length === 0 || this.atividades.length === 0;
+    return this.certificado.nome.trim().length === 0 || this.certificado.atividades.length === 0;
+  }
+
+  adicionarAtividade() {
+    const atividadeTrimmed = this.atividade.trim();
+    if (atividadeTrimmed.length > 0) {
+      this.certificado.atividades.push(atividadeTrimmed);
+      this.atividade = '';
+    }
+  }
+
+  excluirAtividade(index: number) {
+    this.certificado.atividades.splice(index, 1);
+  }
+
+  submit() {
+    console.log('Certificado gerado para:', this.certificado.nome);
+    console.log('Atividades:', this.certificado.atividades);
   }
 }
