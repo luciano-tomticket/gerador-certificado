@@ -27,7 +27,12 @@
           </div>
         }
       </div>
-      <app-secondary-button [ngStyle]="atividadeRef.invalid && atividadeRef.touched ? {'margin-bottom': '24px'} : {}"></app-secondary-button>
+      <app-secondary-button
+        [disabled]="atividade.length < 1"
+        [ngStyle]="atividadeRef.invalid && atividadeRef.touched ? {'margin-bottom': '24px'} : {}"
+        [textoBotao]="'Adicionar'"
+        [phClass]="'ph ph-plus'"
+      ></app-secondary-button>
     </div>
 
     <div class="atividade-group">
@@ -47,6 +52,6 @@
       </div>
     </div>
 
-    <app-primary-button></app-primary-button>
+    <app-primary-button [disabled]="formInvalido()" [textoBotao]="'Gerar Certificado'"></app-primary-button>
   </div>
 </form>

@@ -13,14 +13,13 @@ import { NgStyle, NgClass } from '@angular/common';
 export class CertificadoForm {
   nome: string = '';
   atividade: string = '';
-  atividades: string[] = [
-    'Configuração com Angular CLI',
-    'Desenvolvimento de componentes',
-    'Testes unitários',
-    'Deploy da aplicação'
-  ];
+  atividades: string[] = [];
 
   campoInvalido(control: NgModel) {
     return control.invalid && control.touched;
+  }
+
+  formInvalido() {
+    return this.nome.trim().length === 0 || this.atividades.length === 0;
   }
 }
