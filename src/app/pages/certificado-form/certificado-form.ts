@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { SecondaryButton } from "../../_components/secondary-button/secondary-button";
 import { PrimaryButton } from "../../_components/primary-button/primary-button";
-import { FormsModule, NgModel } from '@angular/forms';
+import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { NgStyle, NgClass } from '@angular/common';
 import { Certificado } from '../../interfaces/certificado';
 import { CertificadoService } from '../../_services/certificado';
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
   selector: 'app-certificado-form',
@@ -15,9 +16,12 @@ import { CertificadoService } from '../../_services/certificado';
 export class CertificadoForm {
   constructor(private certificadoService: CertificadoService) {}
 
+  @ViewChild('form') form!: NgForm
+
   atividade: string = '';
 
   certificado: Certificado = {
+    id: '',
     nome: '',
     atividades: [],
     dataEmissao: ''
@@ -28,7 +32,7 @@ export class CertificadoForm {
   }
 
   formInvalido() {
-    return this.certificado.nome.trim().length === 0 || this.certificado.atividades.length === 0;
+    return this.certificado.nome?.trim().length === 0 || this.certificado.atividades.length === 0;
   }
 
   adicionarAtividade() {
@@ -49,8 +53,12 @@ export class CertificadoForm {
       return;
     }
 
+    this.certificado.id = uuidv4();
     this.certificado.dataEmissao = this.dataAtual();
     this.certificadoService.adicionarCertificado(this.certificado)
+
+    this.certificado = this.estadoInicial()
+    this.form.resetForm()
   }
 
   dataAtual() {
@@ -60,5 +68,14 @@ export class CertificadoForm {
     const ano = dataAtual.getFullYear();
 
     return `${dia}/${mes}/${ano}`;
+  }
+
+  estadoInicial(): Certificado {
+    return {
+      id: '',
+      nome: '',
+      atividades: [],
+      dataEmissao: ''
+    }
   }
 }

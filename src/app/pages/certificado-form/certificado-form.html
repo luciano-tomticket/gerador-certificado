@@ -22,7 +22,7 @@
         <input [(ngModel)]="atividade" #atividadeRef="ngModel" required maxlength="50" name="atividade" id="atividade" type="text" class="form-control custom-input" placeholder="Atividade exercida">
       </div>
       <app-secondary-button
-        [disabled]="atividade.length < 1"
+        [disabled]="!atividade || atividade.length < 1"
         (click)="adicionarAtividade()"
         [textoBotao]="'Adicionar'"
         [phClass]="'ph ph-plus'"

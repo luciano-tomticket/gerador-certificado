@@ -4,6 +4,7 @@ import { ItemCertificado } from "../../_components/item-certificado/item-certifi
 import { SecondaryButton } from "../../_components/secondary-button/secondary-button";
 import { RouterLink } from "@angular/router";
 import { CertificadoService } from '../../_services/certificado';
+import { Certificado } from '../../interfaces/certificado';
 
 @Component({
   selector: 'app-certificados',
@@ -13,9 +14,11 @@ import { CertificadoService } from '../../_services/certificado';
 })
 
 export class Certificados implements OnInit {
+  certificados: Certificado[] = []
+
   constructor (private certificadoService: CertificadoService){}
 
   ngOnInit() {
-    console.log(this.certificadoService.certificados);
+    this.certificados = this.certificadoService.certificados;
   }
 }
