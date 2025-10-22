@@ -4,6 +4,7 @@ import { PrimaryButton } from "../../_components/primary-button/primary-button";
 import { FormsModule, NgModel } from '@angular/forms';
 import { NgStyle, NgClass } from '@angular/common';
 import { Certificado } from '../../interfaces/certificado';
+import { CertificadoService } from '../../_services/certificado';
 
 @Component({
   selector: 'app-certificado-form',
@@ -12,11 +13,14 @@ import { Certificado } from '../../interfaces/certificado';
   styleUrl: './certificado-form.css'
 })
 export class CertificadoForm {
+  constructor(private certificadoService: CertificadoService) {}
+
   atividade: string = '';
 
   certificado: Certificado = {
     nome: '',
-    atividades: []
+    atividades: [],
+    dataEmissao: ''
   };
 
   campoInvalido(control: NgModel) {
@@ -40,7 +44,21 @@ export class CertificadoForm {
   }
 
   submit() {
-    console.log('Certificado gerado para:', this.certificado.nome);
-    console.log('Atividades:', this.certificado.atividades);
+    if(this.formInvalido()) {
+      alert('Preencha todos os dados')
+      return;
+    }
+
+    this.certificado.dataEmissao = this.dataAtual();
+    this.certificadoService.adicionarCertificado(this.certificado)
+  }
+
+  dataAtual() {
+    const dataAtual = new Date();
+    const dia = String(dataAtual.getDate()).padStart(2, '0');
+    const mes = String(dataAtual.getMonth() + 1).padStart(2, '0');
+    const ano = dataAtual.getFullYear();
+
+    return `${dia}/${mes}/${ano}`;
   }
 }
