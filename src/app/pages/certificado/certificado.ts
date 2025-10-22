@@ -27,14 +27,10 @@ export class CertificadoComponent implements OnInit {
       this.id = param.get('id')
       this.certificado = this.certificadoService.certificados.find(item => item.id == this.id)
     })
-
-    console.log(this.certificado);
   }
 
   downloadCertificado(){
     if(this.certificado == undefined) return
-
-    console.log(this.certificado);
 
     html2canvas(this.certificadoElement.nativeElement, {
       scale: 2

@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { SecondaryButton } from "../../_components/secondary-button/secondary-button";
 import { PrimaryButton } from "../../_components/primary-button/primary-button";
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
-import { NgStyle, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Certificado } from '../../interfaces/certificado';
 import { CertificadoService } from '../../_services/certificado';
 import { v4 as uuidv4 } from 'uuid';
@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-certificado-form',
-  imports: [SecondaryButton, PrimaryButton, FormsModule, NgStyle, NgClass],
+  imports: [SecondaryButton, PrimaryButton, FormsModule, NgClass],
   templateUrl: './certificado-form.html',
   styleUrl: './certificado-form.css'
 })
